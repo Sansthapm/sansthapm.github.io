@@ -57,78 +57,6 @@
     .item-title { font-weight:700; margin:12px 0 6px; }
     .muted { color:var(--muted); font-size:14px; margin:0; }
 
-    /* ===== Internship — improved box (collapsible) ===== */
-    .internship-card {
-      display:block;
-      background: linear-gradient(180deg, rgba(255,252,248,1) 0%, rgba(255,250,244,1) 100%);
-      border:1px solid rgba(11,17,32,0.06);
-      padding:0;                /* header contains padding so collapsed look is compact */
-      border-radius:10px;
-      box-shadow:0 8px 24px rgba(11,17,32,0.04);
-      margin-top:18px;
-      position:relative;
-      overflow:visible;
-    }
-
-    /* accent stripe */
-    .internship-card::before{
-      content:'';
-      position:absolute;
-      left:0;
-      top:12px;
-      bottom:12px;
-      width:6px;
-      background:linear-gradient(180deg,var(--accent), #111);
-      border-radius:6px;
-      z-index:1;
-    }
-
-    /* The clickable header */
-    .internship-toggle {
-      display:flex;
-      align-items:center;
-      gap:12px;
-      width:100%;
-      padding:14px 18px 14px 26px; /* left padding leaves space for stripe */
-      background:transparent;
-      border:0;
-      text-align:left;
-      cursor:pointer;
-      font-size:15px;
-      z-index:2;
-    }
-    .internship-toggle:focus { outline:3px solid rgba(11,17,32,0.06); outline-offset:3px; border-radius:8px; }
-
-    .internary-title { font-weight:700; margin:0; font-size:15px; }
-    .internary-summary { margin:0; color:var(--muted); font-size:13px; }
-
-    /* Collapsible content area */
-    .internship-body {
-      padding: 0 18px 18px 18px;
-      border-top:1px solid rgba(11,17,32,0.03);
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 280ms ease, opacity 240ms ease, padding 240ms;
-      opacity: 0;
-    }
-    .internship-card.open .internship-body {
-      opacity: 1;
-      padding: 12px 18px 18px 18px;
-      max-height: 1000px; /* large enough to show content; transition will animate */
-    }
-
-    .internship-body p { margin:8px 0; color:var(--muted); font-size:14px; line-height:1.45; }
-
-    /* chevron */
-    .chev {
-      margin-left:auto;
-      transition: transform 220ms ease;
-      color:var(--muted);
-      font-size:14px;
-      display:inline-block;
-    }
-    .internship-card.open .chev { transform: rotate(180deg); }
-
     /* ===== Form inputs ===== */
     form input, form button, form textarea {
       width:100%;
@@ -166,8 +94,6 @@
 
       .hero-title { font-size:34px; }
       .hero-lead { font-size:16px; max-width:68ch; }
-      .internship-card::before { top:18px; bottom:18px; }
-      .internship-card .internship-toggle { padding-left:30px; }
     }
 
     /* accessibility focus */
@@ -249,27 +175,6 @@
               <p class="muted">Regular competition increases talent visibility and long-term student development.</p>
             </div>
           </div>
-
-          <!-- Collapsible internship card -->
-          <div class="internship-card" id="internshipCard" aria-expanded="false">
-            <button class="internship-toggle" id="internToggle" aria-controls="internshipBody" aria-expanded="false">
-              <div>
-                <div class="internary-title">Remote Internship — 6–10 hrs/week (Path to Full-Time)</div>
-                <div class="internary-summary">Part-time hours, stipend, certificate and a pathway to full-time. Click to read more.</div>
-              </div>
-              <span class="chev" aria-hidden="true">▾</span>
-            </button>
-
-            <div class="internship-body" id="internshipBody" role="region" aria-labelledby="internToggle">
-              <p>We are offering a pivotal Full-Time Remote Internship role within Sansthapm, the School Sports Participation Engine, designed to maximize strategic impact. This role requires an optimized weekly time commitment of <strong>6–10 hours</strong>, affording high flexibility while delivering key results.</p>
-
-              <p>The intern will focus on core growth levers, specifically <strong>market landscaping</strong> and <strong>digital ecosystem penetration</strong>.</p>
-
-              <p>This engagement includes a competitive stipend, a formal completion certificate, and a pathway to a potential full-time employment opportunity based on performance and organizational need.</p>
-
-              <p style="margin-top:10px"><strong>To initiate the assessment process:</strong> submit a concise justification articulating your demonstrable alignment with this role's objectives via email to <a href="mailto:contact@sansthapm.in">contact@sansthapm.in</a>.</p>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -300,43 +205,6 @@
   <script>
     // set footer year
     document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Collapsible internship logic (accessible)
-    (function() {
-      const card = document.getElementById('internshipCard');
-      const btn = document.getElementById('internToggle');
-      const body = document.getElementById('internshipBody');
-
-      function setOpen(open) {
-        if (open) {
-          card.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
-          card.setAttribute('aria-expanded', 'true');
-          body.style.maxHeight = body.scrollHeight + 'px';
-        } else {
-          card.classList.remove('open');
-          btn.setAttribute('aria-expanded', 'false');
-          card.setAttribute('aria-expanded', 'false');
-          body.style.maxHeight = null;
-        }
-      }
-
-      // default closed
-      setOpen(false);
-
-      btn.addEventListener('click', () => {
-        const isOpen = btn.getAttribute('aria-expanded') === 'true';
-        setOpen(!isOpen);
-      });
-
-      // allow Enter/Space activation on the button (native)
-      // ensure body maxHeight recalculates on resize
-      window.addEventListener('resize', () => {
-        if (card.classList.contains('open')) {
-          body.style.maxHeight = body.scrollHeight + 'px';
-        }
-      });
-    })();
 
     // Formspree progressive enhancement
     const form = document.getElementById('brochure');
