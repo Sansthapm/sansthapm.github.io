@@ -11,51 +11,171 @@
   <style>
     /* ===== Base / variables ===== */
     :root{
-      --bg: #ffffff;
+      --bg: #f6f9fc;
       --text: #0b1220;
-      --muted: #6b7280;
+      --muted: #5b6577;
       --accent: #0b1220;
-      --card-bg: #ffffff;
-      --card-border: #eef1f3;
-      --card-shadow: 0 6px 20px rgba(11,17,32,0.04);
+      --card-bg: rgba(255, 255, 255, 0.84);
+      --card-border: rgba(11, 18, 32, 0.08);
+      --card-shadow: 0 12px 32px rgba(11, 18, 32, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       --maxw: 1100px;
-      --radius: 12px;
+      --radius: 14px;
     }
     *{box-sizing:border-box}
-    html,body{height:100%; margin:0; background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;}
+    html,body{
+      min-height:100%;
+      margin:0;
+      background-color:var(--bg);
+      color:var(--text);
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+      position:relative;
+      overflow-x:hidden;
+    }
     a{color:var(--accent); text-decoration:underline}
 
+    /* ===== Fancy Multi-Layer Ambient Background ===== */
+    .bg-canvas {
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      overflow:hidden;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(16, 185, 129, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.14), transparent 44%),
+        radial-gradient(circle at 72% 84%, rgba(245, 158, 11, 0.12), transparent 46%),
+        linear-gradient(160deg, #f8fafc 0%, #eef4f8 52%, #f7f9fc 100%);
+    }
+
+    /* Subtle architectural pitch/grid lines */
+    .bg-grid {
+      position:absolute;
+      inset:-2px;
+      background-image:
+        linear-gradient(to right, rgba(11, 18, 32, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 18, 32, 0.032) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+    }
+
+    /* Drifting aurora orbs */
+    .orb {
+      position:absolute;
+      border-radius:50%;
+      filter:blur(72px);
+      opacity:0.65;
+      will-change:transform;
+    }
+    .orb-1 {
+      width:440px;
+      height:440px;
+      top:-110px;
+      left:-90px;
+      background:radial-gradient(circle, rgba(16, 185, 129, 0.34), rgba(6, 182, 212, 0.08) 70%, transparent);
+      animation:floatOrb1 22s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width:500px;
+      height:500px;
+      top:12%;
+      right:-140px;
+      background:radial-gradient(circle, rgba(59, 130, 246, 0.28), rgba(99, 102, 241, 0.08) 70%, transparent);
+      animation:floatOrb2 26s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width:420px;
+      height:420px;
+      bottom:-130px;
+      left:26%;
+      background:radial-gradient(circle, rgba(245, 158, 11, 0.24), rgba(16, 185, 129, 0.08) 70%, transparent);
+      animation:floatOrb3 24s ease-in-out infinite alternate;
+    }
+
+    /* Fine grain overlay for rich tactile texture */
+    .bg-noise {
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      opacity:0.035;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    @keyframes floatOrb1 {
+      0%   { transform:translate3d(0, 0, 0) scale(1); }
+      50%  { transform:translate3d(65px, 45px, 0) scale(1.08); }
+      100% { transform:translate3d(25px, 90px, 0) scale(0.96); }
+    }
+    @keyframes floatOrb2 {
+      0%   { transform:translate3d(0, 0, 0) scale(1); }
+      50%  { transform:translate3d(-75px, 55px, 0) scale(1.06); }
+      100% { transform:translate3d(-30px, -40px, 0) scale(1.02); }
+    }
+    @keyframes floatOrb3 {
+      0%   { transform:translate3d(0, 0, 0) scale(1); }
+      50%  { transform:translate3d(50px, -65px, 0) scale(1.1); }
+      100% { transform:translate3d(-45px, -25px, 0) scale(0.95); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb { animation:none; }
+    }
+
     /* ===== Site container ===== */
-    .site { max-width:var(--maxw); margin:0 auto; padding:18px; }
+    .site { max-width:var(--maxw); margin:0 auto; padding:18px; position:relative; }
 
     /* ===== Header ===== */
     header.site-header {
       display:flex;
       align-items:center;
       gap:18px;
-      padding:14px 0;
-      border-bottom:1px solid #eee;
-      margin-bottom:18px;
+      padding:16px 20px;
+      background:rgba(255, 255, 255, 0.72);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      border:1px solid var(--card-border);
+      border-radius:var(--radius);
+      box-shadow:0 8px 24px rgba(11, 18, 32, 0.04);
+      margin-bottom:22px;
     }
     .logo { height:72px; width:auto; display:block; }
-    .brand-title { font-weight:700; font-size:20px; margin:0; }
+    .brand-title { font-weight:700; font-size:20px; margin:0; letter-spacing:-0.02em; }
     .brand-tag { margin:4px 0 0 0; color:var(--muted); font-size:13px; }
 
     /* ===== Hero ===== */
-    .hero { padding:6px 0 18px; }
-    .hero-title { font-size:24px; margin:0 0 10px; font-weight:700; line-height:1.12; }
-    .hero-lead { color:var(--muted); margin:0 0 14px; font-size:15px; }
+    .hero { padding:10px 4px 22px; }
+    .hero-title { font-size:24px; margin:0 0 10px; font-weight:700; line-height:1.12; letter-spacing:-0.025em; }
+    .hero-lead { color:var(--muted); margin:0 0 14px; font-size:15px; line-height:1.55; }
 
     /* ===== Layout ===== */
     .layout { display:block; gap:28px; }
     .content { padding-right:6px; }
-    .form-panel { margin-top:18px; background:#fafafa; border:1px solid var(--card-border); padding:14px; border-radius:10px; box-shadow:var(--card-shadow); }
+    .form-panel {
+      margin-top:18px;
+      background:rgba(255, 255, 255, 0.86);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      border:1px solid var(--card-border);
+      padding:18px;
+      border-radius:var(--radius);
+      box-shadow:var(--card-shadow);
+    }
 
     /* left content card style used for blocks */
-    .card { background:var(--card-bg); border:1px solid var(--card-border); padding:18px; border-radius:var(--radius); box-shadow:var(--card-shadow); }
-    .section-title { font-weight:700; margin:18px 0 8px; font-size:16px; }
+    .card {
+      background:var(--card-bg);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      border:1px solid var(--card-border);
+      padding:22px;
+      border-radius:var(--radius);
+      box-shadow:var(--card-shadow);
+    }
+    .section-title { font-weight:700; margin:18px 0 8px; font-size:16px; letter-spacing:-0.01em; }
+    .section:first-child .section-title { margin-top:0; }
     .item-title { font-weight:700; margin:12px 0 6px; }
-    .muted { color:var(--muted); font-size:14px; margin:0; }
+    .muted { color:var(--muted); font-size:14px; margin:0; line-height:1.5; }
 
     /* ===== Form inputs ===== */
     form input, form button, form textarea {
@@ -63,12 +183,12 @@
       padding:12px;
       font-size:15px;
       border-radius:8px;
-      border:1px solid #ddd;
+      border:1px solid rgba(11, 18, 32, 0.14);
       margin-bottom:10px;
-      background:white;
+      background:rgba(255, 255, 255, 0.92);
     }
     form button {
-      background:var(--accent);
+      background:linear-gradient(135deg, #0b1220 0%, #1e293b 100%);
       color:white;
       border:0;
       font-weight:600;
@@ -76,6 +196,7 @@
       padding:12px;
       border-radius:8px;
       font-size:15px;
+      box-shadow:0 6px 16px rgba(11, 18, 32, 0.16);
     }
     .small-note { font-size:13px; color:var(--muted); }
 
@@ -83,7 +204,7 @@
 
     /* ===== Desktop layout ===== */
     @media (min-width:900px){
-      header.site-header { padding:18px 0; }
+      header.site-header { padding:18px 24px; }
       .logo { height:96px; }
       .brand-title { font-size:26px }
       .brand-tag { font-size:14px }
@@ -97,11 +218,19 @@
     }
 
     /* accessibility focus */
-    input:focus, button:focus, textarea:focus { outline:3px solid rgba(11,17,32,0.06); outline-offset:2px; }
+    input:focus, button:focus, textarea:focus { outline:3px solid rgba(11,17,32,0.08); outline-offset:2px; }
   </style>
 </head>
 
 <body>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+  <div class="bg-noise" aria-hidden="true"></div>
+
   <div class="site">
 
     <!-- Header -->
